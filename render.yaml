@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: whatsapp-microservice
+    env: node
+    plan: free
+    buildCommand: npm install --legacy-peer-deps
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 18.16.0
+      - key: API_SECRET_TOKEN
+        generateValue: true
+      - key: PORT
+        value: 10000
+      - key: QR_TIMEOUT
+        value: 120
+      - key: MAX_RECONNECT_ATTEMPTS
+        value: 5
+      - key: RECONNECT_INTERVAL
+        value: 5000
+    disk:
+      name: sessions-data
+      mountPath: /opt/render/project/src/sessions
+      sizeGB: 1
